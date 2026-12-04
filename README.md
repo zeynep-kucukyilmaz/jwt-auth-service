@@ -23,4 +23,16 @@ py_auth_jwt/
 ├── security.py   # Hashleme, JWT üretimi ve Dependency korumaları
 ├── main.py       # API Endpoint'leri (/register, /login, /me)
 ├── requirements.txt
+├── .env.example  # Örnek ortam değişkenleri (SECRET_KEY)
 └── README.md
+```
+
+## ⚙️ Kurulum ve Çalıştırma
+```bash
+pip install -r requirements.txt
+cp .env.example .env   # Windows: copy .env.example .env
+python -c "import secrets; print(secrets.token_hex(32))"   # çıkan değeri .env içindeki SECRET_KEY'e yazın
+uvicorn main:app --reload
+```
+
+> `.env` dosyası `.gitignore` içindedir; gizli anahtar depoya gönderilmez.
