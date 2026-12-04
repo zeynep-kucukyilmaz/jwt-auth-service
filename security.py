@@ -1,3 +1,4 @@
+import os
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 import bcrypt
@@ -5,12 +6,17 @@ from jose import JWTError, jwt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.orm import Session
+from dotenv import load_dotenv
 
 import models, schemas
 from database import get_db
 
 # Güvenlik Konfigürasyonu
-SECRET_KEY = "supersecretjwtkey_burayirastgeleveguclubirkeyyazin"
+# Gizli anahtar koda yazılmaz; .env dosyasından veya ortam değişkeninden okunur.
+load_dotenv()
+SECRET_KEY = os.getenv("SECRET_KEY")
+if not SECRET_KEY:
+    raise RuntimeError("SECRET_KEY tanımlı değil. .env.example dosyasını .env olarak kopyalayıp bir anahtar girin.")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
